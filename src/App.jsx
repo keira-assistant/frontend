@@ -1,12 +1,20 @@
+import { BrowserRouter, Routes, Route } from "react-router";
 import AppLayout from "@/layouts/AppLayout.jsx";
+import Home from "@/pages/Home.jsx";
+import Devices from "@/pages/Devices.jsx";
+import Garden from "@/pages/Garden.jsx";
 
 function App() {
   return (
-    <AppLayout>
-      <h1 className="text-title font-semibold text-accent">
-        Hello world, Keira.
-      </h1>
-    </AppLayout>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route index element={<Home />} />
+          <Route path="devices" element={<Devices />} />
+          <Route path="garden" element={<Garden />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
