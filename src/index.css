@@ -1,1 +1,76 @@
 @import "tailwindcss";
+@theme {
+  /* Typography */
+  --font-sans: "Montserrat Variable", sans-serif;
+
+  /* Colors */
+  --color-canvas: #e2e8f0;
+  --color-surface: #f8fafc;
+  --color-raised: #ffffff;
+  --color-ink: #0f172a;
+  --color-muted: #334155;
+  --color-accent: #005ac2;
+  --color-accent-pressed: #003b94;
+  --color-warning: #a14a07;
+  --color-danger: #b91c1c;
+
+  /* Radius */
+  --radius-sm: 1rem;
+  --radius-md: 1.5rem;
+  --radius-key: 1.625rem;
+  --radius-pill: 1.875rem;
+
+  /* Skeuo shadows */
+  --shadow-raised: -7px -7px 17.5px #ffffffe6, 7px 7px 17.5px #94a3b899;
+  --shadow-key: 0 4px 12px #0f172a1a;
+  --shadow-accent: 0 6px 14px #003b944d;
+  --inset-shadow-well: 6px 6px 12px #94a3b88c, -6px -6px 12px #ffffffe6;
+
+  /* Type scale */
+  --text-value: 2rem;
+  --text-value--line-height: 2.25rem;
+  --text-title: 1.625rem;
+  --text-title--line-height: 2rem;
+  --text-headline: 1.25rem;
+  --text-headline--line-height: 1.5rem;
+  --text-body-strong: 1rem;
+  --text-body-strong--line-height: 1.25rem;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.25rem;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+
+  /* Breakpoints */
+  --breakpoint-tablet: 52.125rem;
+  --breakpoint-wide: 74.625rem;
+  --breakpoint-desktop: 90rem;
+}
+
+/* Global defaults */
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    min-height: 100dvh;
+  }
+
+  /* Visible keyboard focus everywhere (WCAG 2.4.7) */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  /* Respect users who turn off animations */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
