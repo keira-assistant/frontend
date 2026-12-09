@@ -25,6 +25,8 @@
   --shadow-key: 0 4px 12px #0f172a1a;
   --shadow-accent: 0 6px 14px #003b944d;
   --inset-shadow-well: 6px 6px 12px #94a3b88c, -6px -6px 12px #ffffffe6;
+  /* Glass shadows */
+  --shadow-glass: 0 8px 24px #0f172a14;
 
   /* Type scale */
   --text-value: 2rem;
