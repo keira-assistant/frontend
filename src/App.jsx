@@ -1,4 +1,4 @@
-import AppLayout from "./layouts/AppLayout.jsx";
+import AppLayout from "@/layouts/AppLayout.jsx";
 
 function App() {
   return (
