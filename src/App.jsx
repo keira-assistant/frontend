@@ -10,8 +10,8 @@ function App() {
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<Home />} />
-          <Route path="devices" element={<Devices />} />
-          <Route path="garden" element={<Garden />} />
+          <Route path="dispositivos" element={<Devices />} />
+          <Route path="jardin" element={<Garden />} />
         </Route>
       </Routes>
     </BrowserRouter>
