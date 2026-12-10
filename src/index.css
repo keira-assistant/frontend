@@ -23,7 +23,7 @@
 
   /* Skeuo shadows */
   --shadow-raised: -7px -7px 17.5px #ffffffe6, 7px 7px 17.5px #94a3b899;
-  --shadow-key: 0 4px 12px #0f172a1a;
+  --shadow-key: 0 4px 6px #0f172a1a;
   --inset-shadow-well: 6px 6px 12px #94a3b88c, -6px -6px 12px #ffffffe6;
 
   /* Type scale */

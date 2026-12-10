@@ -1,4 +1,9 @@
-export default function IconButton({ label, Icon, weight = "regular", className = "" }) {
+export default function IconButton({
+  label,
+  Icon,
+  weight = "regular",
+  className = "",
+}) {
   return (
     <button
       type="button"
