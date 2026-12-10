@@ -15,7 +15,6 @@
   --color-danger: #b91c1c;
 
   /* Radius */
-  --radius-xs: 0.25rem;
   --radius-sm: 1rem;
   --radius-md: 1.5rem;
   --radius-key: 1.625rem;
@@ -24,6 +23,7 @@
   /* Skeuo shadows */
   --shadow-raised: -7px -7px 17.5px #ffffffe6, 7px 7px 17.5px #94a3b899;
   --shadow-key: 0 4px 12px #0f172a1a;
+  --shadow-accent: 0 6px 14px #003b944d;
   --inset-shadow-well: 6px 6px 12px #94a3b88c, -6px -6px 12px #ffffffe6;
 
   /* Type scale */
@@ -43,9 +43,8 @@
   --text-caption--line-height: 1rem;
 
   /* Breakpoints */
-  --breakpoint-phone: 22.5rem;
-  --breakpoint-tablet: 46.5rem;
-  --breakpoint-wide: 67.5rem;
+  --breakpoint-tablet: 52.125rem;
+  --breakpoint-wide: 74.625rem;
   --breakpoint-desktop: 90rem;
 }
 
@@ -60,10 +59,12 @@
     min-height: 100dvh;
   }
 
+  /* Visible keyboard focus everywhere (WCAG 2.4.7) */
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
   }
 
+  /* Respect users who turn off animations */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
