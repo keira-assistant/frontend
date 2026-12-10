@@ -6,7 +6,7 @@ export default function Sidebar() {
   return (
     <nav
       aria-label="Principal"
-      className="sticky top-6 m-6 hidden h-[calc(100dvh-3rem)] w-[6.125rem] shrink-0 flex-col items-center gap-2 rounded-full border border-white/85 bg-white/55 py-4 shadow-glass backdrop-blur-xl wide:flex desktop:top-8 desktop:m-8 desktop:h-[calc(100dvh-4rem)]"
+      className="sticky top-4 m-4 hidden h-[calc(100dvh-2rem)] w-16 shrink-0 pointer-coarse:w-22 flex-col items-center gap-1 rounded-full border border-raised/85 bg-raised/55 py-2 backdrop-blur-xl wide:flex"
     >
       {NAV_ITEMS.map((item) => (
         <NavItem key={item.id} {...item} />

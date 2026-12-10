@@ -6,13 +6,32 @@ export default function NavItem({ label, to, Icon }) {
       to={to}
       end
       className={({ isActive }) =>
-        `flex h-15 w-[5.125rem] flex-col items-center justify-center gap-1 rounded-full text-label font-semibold ${
-          isActive ? "bg-raised text-accent" : "text-muted"
+        `group relative flex h-14 min-w-20 flex-col items-center justify-center gap-px rounded-full px-3 text-label leading-none font-medium wide:size-10 wide:min-w-0 wide:px-0 wide:pointer-coarse:h-14 wide:pointer-coarse:w-20 ${
+          isActive
+            ? "bg-raised text-accent wide:bg-accent/10"
+            : "text-muted wide:hover:bg-ink/5"
         }`
       }
     >
-      <Icon size={24} aria-hidden="true" />
-      {label}
+      {({ isActive }) => (
+        <>
+          <Icon
+            className="size-6"
+            weight={isActive ? "fill" : "regular"}
+            aria-hidden="true"
+          />
+          {/* Desktop show only the icon, mobile and tablet keeps the label */}
+          <span className="wide:sr-only wide:pointer-coarse:not-sr-only">
+            {label}
+          </span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-full z-10 ml-1.5 hidden rounded-xs bg-raised px-2.75 py-1.75 whitespace-nowrap text-ink wide:group-hover:block wide:group-focus-visible:block"
+          >
+            {label}
+          </span>
+        </>
+      )}
     </NavLink>
   );
 }
