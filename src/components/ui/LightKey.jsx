@@ -11,7 +11,7 @@ export default function LightKey({ name, status, onToggle }) {
       disabled={status === "offline"}
       onClick={onToggle}
       className={`flex h-26 w-full flex-col items-center justify-center rounded-key text-label ${
-        on ? "bg-raised text-ink shadow-key" : "bg-raised/40 text-muted"
+        on ? "bg-raised text-ink" : "bg-raised/40 text-muted"
       }`}
     >
       <LightbulbIcon className="mb-4 size-6" aria-hidden="true" />
