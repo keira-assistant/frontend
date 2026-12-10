@@ -1,4 +1,4 @@
-// shortcut: mock data until the hub API exists
+// mock data until the hub API exists
 export const ROOMS = [
   {
     id: "bedroom",

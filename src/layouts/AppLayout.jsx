@@ -7,7 +7,7 @@ export default function AppLayout() {
     <div className="min-h-dvh wide:flex">
       <Sidebar />
 
-      <main className="flex-1 px-6 pt-4 pb-32 tablet:px-12 wide:pb-8 desktop:mx-auto desktop:max-w-7xl">
+      <main className="flex-1 overflow-x-clip px-6 pt-4 pb-32 tablet:px-12 wide:pb-8 desktop:mx-auto desktop:max-w-7xl">
         <Outlet />
       </main>
 
