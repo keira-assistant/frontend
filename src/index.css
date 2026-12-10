@@ -7,10 +7,12 @@
   --color-canvas: #e2e8f0;
   --color-surface: #f8fafc;
   --color-raised: #ffffff;
+  --color-glow: #fde68a;
+  --color-bar: #f1f5f9;
   --color-ink: #0f172a;
   --color-muted: #334155;
-  --color-accent: #005ac2;
-  --color-accent-pressed: #003b94;
+  --color-accent: #003b94;
+  --color-accent-pressed: #001c55;
   --color-warning: #a14a07;
   --color-danger: #b91c1c;
 
