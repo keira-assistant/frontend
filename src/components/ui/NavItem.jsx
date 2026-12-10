@@ -1,4 +1,5 @@
 import { NavLink } from "react-router";
+import Tooltip from "@/components/ui/Tooltip.jsx";
 
 export default function NavItem({ label, to, Icon }) {
   return (
@@ -24,12 +25,7 @@ export default function NavItem({ label, to, Icon }) {
           <span className="wide:sr-only wide:pointer-coarse:not-sr-only">
             {label}
           </span>
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute left-full z-10 ml-1.5 hidden rounded-xs bg-raised px-2.75 py-1.75 whitespace-nowrap text-ink wide:group-hover:block wide:group-focus-visible:block"
-          >
-            {label}
-          </span>
+          <Tooltip>{label}</Tooltip>
         </>
       )}
     </NavLink>

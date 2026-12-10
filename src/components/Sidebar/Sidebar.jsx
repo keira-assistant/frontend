@@ -1,6 +1,7 @@
 import { NAV_ITEMS } from "@/navigation.js";
 import NavItem from "@/components/ui/NavItem.jsx";
 import MicButton from "@/components/ui/MicButton.jsx";
+import Avatar from "@/components/ui/Avatar.jsx";
 
 export default function Sidebar() {
   return (
@@ -12,6 +13,7 @@ export default function Sidebar() {
         <NavItem key={item.id} {...item} />
       ))}
       <MicButton className="mt-auto" />
+      <Avatar initial="M" label="Menú" />
     </nav>
   );
 }
