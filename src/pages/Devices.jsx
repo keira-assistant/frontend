@@ -1,3 +1,5 @@
+import Header from "@/components/Header/Header.jsx";
+
 export default function Devices() {
-  return <h1 className="text-title font-semibold">Dispositivos</h1>;
+  return <Header title="Dispositivos" />;
 }

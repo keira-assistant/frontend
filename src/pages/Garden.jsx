@@ -1,3 +1,5 @@
+import Header from "@/components/Header/Header.jsx";
+
 export default function Garden() {
-  return <h1 className="text-title font-semibold">Jardín</h1>;
+  return <Header title="Jardín" />;
 }
