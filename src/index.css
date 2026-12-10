@@ -43,6 +43,7 @@
   --text-caption--line-height: 1rem;
 
   /* Breakpoints */
+  --breakpoint-phone: 22.5rem;
   --breakpoint-tablet: 46.5rem;
   --breakpoint-wide: 67.5rem;
   --breakpoint-desktop: 90rem;

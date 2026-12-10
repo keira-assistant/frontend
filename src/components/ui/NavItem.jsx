@@ -4,9 +4,9 @@ export default function NavItem({ label, to, Icon }) {
   return (
     <NavLink
       to={to}
-      end
+      end={to === "/"}
       className={({ isActive }) =>
-        `group relative flex h-14 min-w-20 flex-col items-center justify-center gap-px rounded-full px-3 text-label leading-none font-medium wide:size-10 wide:min-w-0 wide:px-0 wide:pointer-coarse:h-14 wide:pointer-coarse:w-20 ${
+        `group relative flex h-14 min-w-16 flex-col items-center justify-center gap-px rounded-full px-2 text-label leading-none font-medium phone:min-w-20 phone:px-3 wide:size-10 wide:min-w-0 wide:px-0 wide:pointer-coarse:h-14 wide:pointer-coarse:w-20 ${
           isActive
             ? "bg-raised text-accent wide:bg-accent/10"
             : "text-muted wide:hover:bg-ink/5"
