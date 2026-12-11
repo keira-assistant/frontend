@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="390" height="470" viewBox="0 0 390 470" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Lamp">
+<g id="Lamp_2">
+<path id="Vector" d="M195 0V128" stroke-width="1.5" stroke="#94A3B8"/>
+<path id="Vector_2" d="M199 124H191C188.791 124 187 125.791 187 128V138C187 140.209 188.791 142 191 142H199C201.209 142 203 140.209 203 138V128C203 125.791 201.209 124 199 124Z" fill="#334155"/>
+<path id="Vector_3" d="M120 234C120 180 152 140 195 140C238 140 270 180 270 234H120Z" fill="url(#paint0_linear_0_12)"/>
+<path id="Vector_4" d="M195 243C236.421 243 270 238.971 270 234C270 229.029 236.421 225 195 225C153.579 225 120 229.029 120 234C120 238.971 153.579 243 195 243Z" fill="#CBD5E1"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_12" x1="195" y1="140" x2="195" y2="236" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#CBD5E1"/>
+</linearGradient>
+</defs>
+</svg>
