@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
-import Header from "@/components/Header/Header.jsx";
+import Header from "@/components/Header.jsx";
 import IconButton from "@/components/ui/IconButton.jsx";
-import LightKey from "@/components/ui/LightKey.jsx";
-import Lamp from "@/components/ui/Lamp.jsx";
-import Dots from "@/components/ui/Dots.jsx";
+import LightKey from "@/components/lights/LightKey.jsx";
+import Lamp from "@/components/lights/Lamp.jsx";
+import Dots from "@/components/lights/Dots.jsx";
 import { ROOMS } from "@/data/rooms.js";
 
 export default function Home() {
@@ -35,7 +35,7 @@ export default function Home() {
   const onCount = room.lights.filter((l) => l.status === "on").length;
 
   return (
-    <div className="flex h-[calc(100svh-9rem)] flex-col wide:h-[calc(100svh-3rem)]">
+    <div className="flex flex-1 flex-col">
       <Header title={room.name} />
       <div className="mt-6 flex min-h-0 w-full max-w-85.5 flex-1 flex-col">
         <Lamp on={onCount > 0}>
@@ -63,15 +63,14 @@ export default function Home() {
             <Dots count={rooms.length} active={index} />
           </div>
         </Lamp>
-        <div className="mt-6 flex justify-center gap-6">
+        <div className="mt-6 flex justify-center gap-4">
           {room.lights.map((light) => (
             <LightKey
               key={light.id}
               name={light.name}
               status={light.status}
               onToggle={() => toggle(light.id)}
-              // Always a third of the row, so 2 keys match the size of 3
-              className="basis-[calc((100%-3rem)/3)]"
+              className="basis-[calc((100%-2rem)/3)]"
             />
           ))}
         </div>
