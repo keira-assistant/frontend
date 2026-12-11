@@ -1,7 +1,7 @@
 export default function IconButton({
   label,
   Icon,
-  weight = "regular",
+  weight = "bold",
   onClick,
   className = "",
 }) {
