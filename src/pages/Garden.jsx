@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { DropSlashIcon, StopIcon, WifiSlashIcon } from "@phosphor-icons/react";
 import DropletIcon from "@/components/DropletIcon.jsx";
 import Header from "@/components/Header.jsx";
+import IconBadge from "@/components/ui/IconBadge.jsx";
 import SoilDial from "@/components/garden/SoilDial.jsx";
 import Button from "@/components/ui/Button.jsx";
 import ListRow from "@/components/ui/ListRow.jsx";
@@ -42,7 +43,9 @@ export default function Garden() {
             <>
               <WifiSlashIcon className="size-6" aria-hidden="true" />
               <DropSlashIcon className="size-6" aria-hidden="true" />
-              <span className="sr-only">Sensor sin conexión, el riego automático está en pausa</span>
+              <span className="sr-only">
+                Sensor sin conexión, el riego automático está en pausa
+              </span>
             </>
           )}
         </p>
@@ -53,17 +56,27 @@ export default function Garden() {
         </div>
 
         {/* Shortcut opens nothing until the auto watering settings screen exists */}
-        <ListRow label="Riego automático" detail={offline ? "En pausa" : undefined} onClick={() => {}} />
+        <ListRow
+          label="Riego automático"
+          detail={offline ? "En pausa" : undefined}
+          onClick={() => {}}
+        />
 
         {watering ? (
-          <Button Icon={StopIcon} onClick={() => setLeft(null)} aria-label={`Detener riego, ${left} min restantes`}>
+          <Button
+            Icon={StopIcon}
+            onClick={() => setLeft(null)}
+            aria-label={`Detener riego, ${left} min restantes`}
+          >
             {left} min restantes
           </Button>
         ) : (
           <Button
             variant="primary"
             Icon={DropletIcon}
-            onClick={() => (!offline && moisture >= WET ? setConfirming(true) : water())}
+            onClick={() =>
+              !offline && moisture >= WET ? setConfirming(true) : water()
+            }
           >
             Regar ahora
           </Button>
@@ -74,11 +87,7 @@ export default function Garden() {
         open={confirming}
         onClose={() => setConfirming(false)}
         title="El suelo ya está húmedo"
-        icon={
-          <span className="flex size-20 items-center justify-center rounded-full bg-accent/10 text-accent">
-            <DropletIcon className="size-10" />
-          </span>
-        }
+        icon={<IconBadge Icon={DropletIcon} />}
       >
         <p className="text-center text-body text-balance text-muted">
           La humedad es de {moisture}%. Regar ahora podría ahogar las plantas.
@@ -87,7 +96,9 @@ export default function Garden() {
           <Button variant="primary" onClick={water}>
             Regar de todos modos
           </Button>
-          <Button data-autofocus onClick={() => setConfirming(false)}>Cancelar</Button>
+          <Button data-autofocus onClick={() => setConfirming(false)}>
+            Cancelar
+          </Button>
         </div>
       </Sheet>
     </div>

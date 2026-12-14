@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { TrashIcon } from "@phosphor-icons/react";
 import Button from "@/components/ui/Button.jsx";
+import IconBadge from "@/components/ui/IconBadge.jsx";
 import Sheet from "@/components/ui/Sheet.jsx";
+import TextInput from "@/components/ui/TextInput.jsx";
 
 // Creates a group when it has no id, otherwise renames or deletes it
 export default function GroupSheet({ group, onClose, onSave, onDelete, last }) {
@@ -26,13 +28,7 @@ export default function GroupSheet({ group, onClose, onSave, onDelete, last }) {
       title={
         deleting ? "Eliminar grupo" : editing ? "Editar grupo" : "Nuevo grupo"
       }
-      icon={
-        deleting && (
-          <span className="flex size-20 items-center justify-center rounded-full bg-danger/10 text-danger">
-            <TrashIcon className="size-10" aria-hidden="true" />
-          </span>
-        )
-      }
+      icon={deleting && <IconBadge Icon={TrashIcon} tone="danger" />}
     >
       {deleting ? (
         <>
@@ -53,16 +49,13 @@ export default function GroupSheet({ group, onClose, onSave, onDelete, last }) {
         </>
       ) : (
         <form onSubmit={save} className="flex flex-col">
-          <input
+          <TextInput
             value={name}
             onChange={(e) => setName(e.target.value)}
-            maxLength={30}
             placeholder="Nombre del grupo"
             aria-label="Nombre del grupo"
-            enterKeyHint="done"
             data-autofocus
             autoFocus
-            className="mt-3 h-12 rounded-full border-3 border-transparent bg-canvas px-4 text-body outline-none focus:border-focus"
           />
           <div className="mt-6 flex flex-col gap-2">
             <Button type="submit" variant="primary">
