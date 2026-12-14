@@ -1,14 +1,14 @@
 import { useState } from "react";
+import { useOutletContext } from "react-router";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
-import Header from "@/components/Header/Header.jsx";
+import Header from "@/components/Header.jsx";
 import IconButton from "@/components/ui/IconButton.jsx";
-import LightKey from "@/components/ui/LightKey.jsx";
-import Lamp from "@/components/ui/Lamp.jsx";
-import Dots from "@/components/ui/Dots.jsx";
-import { ROOMS } from "@/data/rooms.js";
+import LightKey from "@/components/lights/LightKey.jsx";
+import Lamp from "@/components/lights/Lamp.jsx";
+import Dots from "@/components/lights/Dots.jsx";
 
 export default function Home() {
-  const [rooms, setRooms] = useState(ROOMS);
+  const { rooms, setRooms } = useOutletContext();
   const [index, setIndex] = useState(0);
   const room = rooms[index];
 
@@ -35,9 +35,9 @@ export default function Home() {
   const onCount = room.lights.filter((l) => l.status === "on").length;
 
   return (
-    <div className="flex h-[calc(100svh-9rem)] flex-col wide:h-[calc(100svh-3rem)]">
+    <div className="flex flex-1 flex-col">
       <Header title={room.name} />
-      <div className="mt-6 flex min-h-0 w-full max-w-85.5 flex-1 flex-col">
+      <div className="mt-8 flex min-h-0 w-full max-w-85.5 flex-1 flex-col">
         <Lamp on={onCount > 0}>
           <IconButton
             label="Habitación anterior"
@@ -51,29 +51,33 @@ export default function Home() {
             onClick={() => go(1)}
             className="absolute top-2/5 -right-2"
           />
-          <div className="absolute inset-x-0 bottom-3.5 flex flex-col items-center gap-5.5">
+          <div className="absolute inset-x-0 bottom-4 flex flex-col items-center">
             <p aria-live="polite" className="flex flex-col items-center">
-              <span className="text-body-strong font-semibold">
+              <span className="text-body-strong">
                 {onCount} de {room.lights.length}
               </span>
-              <span className="text-caption font-medium text-muted">
+              <span className="text-caption text-muted">
                 encendidas
               </span>
             </p>
-            <Dots count={rooms.length} active={index} />
           </div>
         </Lamp>
-        <div className="mt-6 flex justify-center gap-6">
-          {room.lights.map((light) => (
-            <LightKey
-              key={light.id}
-              name={light.name}
-              status={light.status}
-              onToggle={() => toggle(light.id)}
-              // Always a third of the row, so 2 keys match the size of 3
-              className="basis-[calc((100%-3rem)/3)]"
-            />
-          ))}
+        {/* Keys sit 24px from the count and from the dots */}
+        <div className="mt-2 flex flex-col gap-6">
+          <div className="flex justify-center gap-4">
+            {room.lights.map((light) => (
+              <LightKey
+                key={light.id}
+                name={light.name}
+                status={light.status}
+                onToggle={() => toggle(light.id)}
+                className="basis-[calc((100%-2rem)/3)]"
+              />
+            ))}
+          </div>
+          <div className="flex justify-center">
+            <Dots count={rooms.length} active={index} />
+          </div>
         </div>
       </div>
     </div>
