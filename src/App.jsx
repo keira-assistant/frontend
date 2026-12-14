@@ -3,10 +3,12 @@ import AppLayout from "@/layouts/AppLayout.jsx";
 import Home from "@/pages/Home.jsx";
 import Devices from "@/pages/Devices.jsx";
 import Garden from "@/pages/Garden.jsx";
+import Splash from "@/components/Splash.jsx";
 
 function App() {
   return (
     <BrowserRouter>
+      <Splash />
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<Home />} />
