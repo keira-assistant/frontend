@@ -6,13 +6,13 @@ const VARIANTS = {
   "surface-danger": "bg-surface text-danger",
 };
 
-// Pill of 52px with a medium label as in Astryx
+// Pill of 52px with the Astryx label text
 export default function Button({ variant = "surface", Icon, children, ...props }) {
   return (
     <button
       type="button"
       {...props}
-      className={`flex h-13 w-full shrink-0 items-center justify-center gap-2 rounded-full px-6 text-body-strong font-medium ${
+      className={`flex h-13 w-full shrink-0 items-center justify-center gap-2 rounded-full px-6 text-label ${
         VARIANTS[variant]
       }`}
     >

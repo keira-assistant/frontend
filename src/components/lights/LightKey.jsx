@@ -10,7 +10,7 @@ export default function LightKey({ name, status, onToggle, className = "" }) {
       aria-pressed={on}
       aria-disabled={offline}
       onClick={offline ? undefined : onToggle}
-      className={`flex aspect-square flex-col items-center justify-center rounded-container text-label ${
+      className={`flex aspect-square flex-col items-center justify-center rounded-container text-caption ${
         on ? "bg-raised text-ink" : "bg-raised/40 text-muted"
       } ${className}`}
     >

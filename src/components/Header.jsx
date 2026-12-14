@@ -5,7 +5,7 @@ import IconButton from "@/components/ui/IconButton.jsx";
 // With back it's a detail screen with a back link and no menu
 export default function Header({ title, back, children }) {
   return (
-    <header className="flex items-center gap-3">
+    <header className="relative flex items-center gap-3">
       {back && (
         <Link
           to={back}

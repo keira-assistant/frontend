@@ -7,10 +7,8 @@ export default function NavItem({ label, to, Icon }) {
       to={to}
       end={to === "/"}
       className={({ isActive }) =>
-        `group relative flex h-14 min-w-16 flex-col items-center justify-center gap-px rounded-full px-2 text-[0.6875rem] leading-none font-medium wide:text-label phone:min-w-20 phone:px-3 wide:size-10 wide:min-w-0 wide:px-0 wide:pointer-coarse:h-14 wide:pointer-coarse:w-20 ${
-          isActive
-            ? "bg-raised text-ink"
-            : "text-muted wide:hover:bg-ink/5"
+        `group relative flex h-14 min-w-16 flex-col items-center justify-center gap-px rounded-full px-2 text-caption leading-none phone:min-w-20 phone:px-3 wide:size-10 wide:min-w-0 wide:px-0 wide:pointer-coarse:h-14 wide:pointer-coarse:w-20 ${
+          isActive ? "bg-raised text-ink" : "text-muted wide:hover:bg-ink/5"
         }`
       }
     >

@@ -3,6 +3,8 @@ import { Link, useOutletContext } from "react-router";
 import {
   CaretDownIcon,
   CaretRightIcon,
+  FolderSimplePlusIcon,
+  LightbulbFilamentIcon,
   MagnifyingGlassIcon,
   PlusIcon,
   XIcon,
@@ -10,7 +12,8 @@ import {
   WifiSlashIcon,
 } from "@phosphor-icons/react";
 import Header from "@/components/Header.jsx";
-import IconButton from "@/components/ui/IconButton.jsx";
+import GroupSheet from "@/components/devices/GroupSheet.jsx";
+import MenuButton from "@/components/ui/MenuButton.jsx";
 
 function DeviceRow({ id, name, room, status }) {
   return (
@@ -20,7 +23,7 @@ function DeviceRow({ id, name, room, status }) {
     >
       <span className="flex flex-1 flex-col">
         {/* Medium only in search over the room name */}
-        <span className={room ? "font-medium" : undefined}>{name}</span>
+        <span className={room ? "text-label" : undefined}>{name}</span>
         {room && <span className="text-caption text-subtle">{room}</span>}
       </span>
       {status === "offline" && (
@@ -34,38 +37,58 @@ function DeviceRow({ id, name, room, status }) {
   );
 }
 
-function RoomGroup({ room, expanded, onToggle }) {
+function RoomGroup({ room, expanded, onToggle, onEdit }) {
   const offline = room.lights.some((l) => l.status === "offline");
   const Caret = expanded ? CaretDownIcon : CaretRightIcon;
   return (
     <section
       className={`rounded-container bg-surface ${expanded ? "pb-3" : ""}`}
     >
-      <button
-        type="button"
-        aria-expanded={expanded}
-        onClick={onToggle}
-        className="flex h-20 w-full items-center gap-2 px-6 text-body-strong font-medium"
-      >
-        {room.name}
-        <Caret className="size-4" aria-hidden="true" />
-        {offline && (
-          <>
-            <WarningIcon className="size-5 text-warning" aria-hidden="true" />
-            <span className="sr-only">Hay dispositivos sin conexión</span>
-          </>
-        )}
-      </button>
-      {expanded && room.lights.map((l) => <DeviceRow key={l.id} {...l} />)}
+      {/* Edit sits beside the toggle since a button can't nest another */}
+      <div className="flex h-20 items-center">
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={onToggle}
+          className="flex h-full flex-1 items-center gap-2 pl-6 text-body-strong"
+        >
+          {room.name}
+          <Caret className="size-4" aria-hidden="true" />
+          {offline && (
+            <>
+              <WarningIcon className="size-5 text-warning" aria-hidden="true" />
+              <span className="sr-only">Hay dispositivos sin conexión</span>
+            </>
+          )}
+        </button>
+        <button
+          type="button"
+          onClick={onEdit}
+          aria-label={`Editar ${room.name}`}
+          className="flex h-full items-center px-6 text-body text-accent underline underline-offset-4"
+        >
+          Editar
+        </button>
+      </div>
+      {expanded &&
+        (room.lights.length > 0 ? (
+          room.lights.map((l) => <DeviceRow key={l.id} {...l} />)
+        ) : (
+          <p className="flex min-h-14 items-center px-6 text-body text-muted">
+            Sin dispositivos
+          </p>
+        ))}
     </section>
   );
 }
 
 export default function Devices() {
-  const { rooms } = useOutletContext();
+  const { rooms, setRooms } = useOutletContext();
   const [query, setQuery] = useState("");
   // One room open at a time
   const [open, setOpen] = useState(rooms[0]?.id);
+  // Group in the sheet, an empty object for a new one and null while closed
+  const [group, setGroup] = useState(null);
   const q = query.trim().toLowerCase();
 
   const results = rooms.flatMap((room) =>
@@ -74,10 +97,45 @@ export default function Devices() {
       .map((l) => ({ ...l, room: room.name })),
   );
 
+  const saveGroup = (name) => {
+    if (group.id) {
+      setRooms((all) =>
+        all.map((r) => (r.id === group.id ? { ...r, name } : r)),
+      );
+    } else {
+      // Time based id since randomUUID needs https and the panel runs on plain LAN http
+      const id = `group-${Date.now().toString(36)}`;
+      setRooms((all) => [...all, { id, name, lights: [] }]);
+      setOpen(id);
+    }
+    setGroup(null);
+  };
+
+  const deleteGroup = () => {
+    setRooms((all) => all.filter((r) => r.id !== group.id));
+    setGroup(null);
+  };
+
   return (
     <div className="flex flex-col gap-8">
       <Header title="Dispositivos">
-        <IconButton label="Agregar dispositivo" Icon={PlusIcon} />
+        <MenuButton
+          label="Agregar"
+          Icon={PlusIcon}
+          items={[
+            // Shortcut pairing does nothing until the hub API exists
+            {
+              label: "Agregar dispositivo",
+              Icon: LightbulbFilamentIcon,
+              onSelect: () => {},
+            },
+            {
+              label: "Nuevo grupo",
+              Icon: FolderSimplePlusIcon,
+              onSelect: () => setGroup({}),
+            },
+          ]}
+        />
       </Header>
 
       <div className="flex flex-col gap-3">
@@ -124,10 +182,21 @@ export default function Devices() {
               room={room}
               expanded={open === room.id}
               onToggle={() => setOpen(open === room.id ? null : room.id)}
+              onEdit={() => setGroup(room)}
             />
           ))
         )}
       </div>
+
+      {/* Remounts on each open so the sheet starts with a fresh name */}
+      <GroupSheet
+        key={group ? (group.id ?? "new") : "closed"}
+        group={group}
+        onClose={() => setGroup(null)}
+        onSave={saveGroup}
+        onDelete={deleteGroup}
+        last={rooms.length === 1}
+      />
     </div>
   );
 }

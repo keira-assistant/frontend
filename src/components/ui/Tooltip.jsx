@@ -2,7 +2,7 @@ export default function Tooltip({ children }) {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute left-full z-10 ml-1.5 hidden rounded-inner bg-raised px-3 py-2 text-label leading-none whitespace-nowrap text-ink wide:group-hover:block wide:group-focus-visible:block"
+      className="pointer-events-none absolute left-full z-10 ml-1.5 hidden rounded-inner bg-raised px-3 py-2 text-caption leading-none whitespace-nowrap text-ink wide:group-hover:block wide:group-focus-visible:block"
     >
       {children}
     </span>

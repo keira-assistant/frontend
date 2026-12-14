@@ -25,7 +25,9 @@
 
   /* Skeuo shadows */
   --shadow-raised: -7px -7px 17.5px #ffffffe6, 7px 7px 17.5px #94a3b899;
-  --inset-shadow-well: 6px 6px 12px #94a3b88c, -6px -6px 12px #ffffffe6;
+  /* Soft lift for flat floating layers like menus */
+  --shadow-float: 0 4px 16px #0f172a14;
+  --inset-shadow-well: inset 6px 6px 12px #94a3b88c, inset -6px -6px 12px #ffffffe6;
 
   /* Type scale following Astryx rules */
   --text-value: 1.8125rem;
@@ -43,7 +45,7 @@
   --text-body: 0.875rem;
   --text-body--line-height: 1.25rem;
   --text-body--font-weight: 400;
-  --text-label: 0.75rem;
+  --text-label: 0.875rem;
   --text-label--line-height: 1.25rem;
   --text-label--font-weight: 500;
   --text-caption: 0.75rem;
@@ -124,5 +126,72 @@
 @media (prefers-reduced-motion: reduce) {
   .splash {
     display: none;
+  }
+}
+
+/* Agent orb, conic gradients spin at different speeds and blur into a fluid */
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.agent-orb {
+  --c1: #a855f7;
+  --c2: #2b82fb;
+  --c3: #7c3aed;
+  display: grid;
+  grid-template-areas: "stack";
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  animation: orb-morph 8s ease-in-out infinite;
+}
+.agent-orb > * {
+  grid-area: stack;
+  z-index: 1;
+}
+/* The color layer inherits the morphing outline so the whole orb changes shape */
+.agent-orb::before {
+  content: "";
+  grid-area: stack;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background:
+    conic-gradient(from calc(var(--angle) * 2) at 25% 70%, var(--c3), transparent 20% 80%, var(--c3)),
+    conic-gradient(from calc(var(--angle) * 2) at 45% 75%, var(--c2), transparent 30% 60%, var(--c2)),
+    conic-gradient(from calc(var(--angle) * -3) at 80% 20%, var(--c1), transparent 40% 60%, var(--c1)),
+    conic-gradient(from calc(var(--angle) * 2) at 15% 5%, var(--c2), transparent 10% 90%, var(--c2)),
+    conic-gradient(from calc(var(--angle) * 1) at 20% 80%, var(--c1), transparent 10% 90%, var(--c1)),
+    conic-gradient(from calc(var(--angle) * -2) at 85% 10%, var(--c3), transparent 20% 80%, var(--c3)),
+    /* Translucent base so the gaps show color instead of the page */
+    linear-gradient(135deg, #7c3aedd9, #2b82fbd9);
+  filter: blur(4px) contrast(1.15);
+  animation: orb-spin 12s linear infinite;
+}
+@keyframes orb-morph {
+  0%,
+  100% {
+    border-radius: 42% 58% 62% 38% / 45% 40% 60% 55%;
+  }
+  25% {
+    border-radius: 60% 40% 35% 65% / 58% 62% 38% 42%;
+  }
+  50% {
+    border-radius: 38% 62% 55% 45% / 35% 55% 45% 65%;
+  }
+  75% {
+    border-radius: 58% 42% 40% 60% / 62% 38% 62% 38%;
+  }
+}
+@keyframes orb-spin {
+  to {
+    --angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-orb,
+  .agent-orb::before {
+    animation: none;
   }
 }
