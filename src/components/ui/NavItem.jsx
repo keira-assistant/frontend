@@ -21,7 +21,7 @@ export default function NavItem({ label, to, Icon }) {
             weight={isActive ? "fill" : "regular"}
             aria-hidden="true"
           />
-          {/* Desktop show only the icon, mobile and tablet keeps the label */}
+          {/* Desktop shows only the icon, mobile and tablet keep the label */}
           <span className="wide:sr-only wide:pointer-coarse:not-sr-only">
             {label}
           </span>
