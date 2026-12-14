@@ -25,7 +25,9 @@
 
   /* Skeuo shadows */
   --shadow-raised: -7px -7px 17.5px #ffffffe6, 7px 7px 17.5px #94a3b899;
-  --inset-shadow-well: 6px 6px 12px #94a3b88c, -6px -6px 12px #ffffffe6;
+  /* Soft lift for flat floating layers like menus */
+  --shadow-float: 0 4px 16px #0f172a14;
+  --inset-shadow-well: inset 6px 6px 12px #94a3b88c, inset -6px -6px 12px #ffffffe6;
 
   /* Type scale following Astryx rules */
   --text-value: 1.8125rem;
