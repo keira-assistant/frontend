@@ -1,7 +1,7 @@
 export default function IconButton({
   label,
   Icon,
-  weight = "bold",
+  weight = "regular",
   onClick,
   className = "",
 }) {
@@ -10,9 +10,9 @@ export default function IconButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className={`flex size-12 shrink-0 items-center justify-center rounded-sm bg-surface ${className}`}
+      className={`flex size-12 shrink-0 items-center justify-center rounded-element bg-surface ${className}`}
     >
-      <Icon className="size-6" weight={weight} aria-hidden="true" />
+      <Icon className="size-5" weight={weight} aria-hidden="true" />
     </button>
   );
 }
