@@ -7,9 +7,11 @@ import {
 } from "react-router";
 import { CheckIcon, TrashIcon } from "@phosphor-icons/react";
 import Header from "@/components/Header.jsx";
+import IconBadge from "@/components/ui/IconBadge.jsx";
 import Button from "@/components/ui/Button.jsx";
 import ListRow from "@/components/ui/ListRow.jsx";
 import Sheet from "@/components/ui/Sheet.jsx";
+import TextInput from "@/components/ui/TextInput.jsx";
 import lampOn from "@/assets/device-lamp-on.svg";
 import lampOff from "@/assets/device-lamp-off.svg";
 
@@ -155,14 +157,11 @@ export default function DeviceDetail() {
         title="Nombre del dispositivo"
       >
         <form onSubmit={rename} className="flex flex-col">
-          <input
+          <TextInput
             value={draft ?? ""}
             onChange={(e) => setDraft(e.target.value)}
-            maxLength={30}
             aria-label="Nombre del dispositivo"
-            enterKeyHint="done"
             data-autofocus
-            className="mt-3 h-12 rounded-full border-3 border-transparent bg-canvas px-4 text-body outline-none focus:border-focus"
           />
           <div className="mt-6 flex flex-col gap-2">
             <Button type="submit" variant="primary">
@@ -203,11 +202,7 @@ export default function DeviceDetail() {
         open={confirming}
         onClose={() => setConfirming(false)}
         title="Eliminar dispositivo"
-        icon={
-          <span className="flex size-20 items-center justify-center rounded-full bg-danger/10 text-danger">
-            <TrashIcon className="size-10" aria-hidden="true" />
-          </span>
-        }
+        icon={<IconBadge Icon={TrashIcon} tone="danger" />}
       >
         <p className="text-center text-body text-balance text-muted">
           Este dispositivo se eliminará y dejará de responder a la app y a tu
